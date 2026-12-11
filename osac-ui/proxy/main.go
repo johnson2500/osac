@@ -171,7 +171,7 @@ func main() {
 	}
 
 	log.Info("Serving SPA static files from /app/public")
-	spa := server.SpaHandler{Dir: "/app/public", ContentSecurityPolicy: pluginCSP(plugins)}
+	spa := server.SpaHandler{Dir: "/app/public", PluginOrigins: pluginOrigins(plugins)}
 	router.NotFound(spa.ServeHTTP)
 
 	srv := &http.Server{
